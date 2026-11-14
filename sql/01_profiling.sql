@@ -8,6 +8,8 @@ LIMIT 10;
 
 SELECT * FROM raw_inspections WHERE serial_number = 'PASTE_ONE_HERE';
 
+-- Test query
+SELECT COUNT(*) FROM raw_inspections;
 
 -- Check 2: Violations whose serial_number has no matching inspection
 SELECT COUNT(*) AS orphan_violations
@@ -41,3 +43,13 @@ FROM raw_inspections
 GROUP BY service_description
 ORDER BY inspections DESC;
 
+-- Check 6: What scores do the ungraded inspections have? 
+SELECT MIN(score::int) AS min_score, MAX(score::int) AS max_score, COUNT(*)
+FROM raw_inspections
+WHERE grade IS NULL;
+
+-- Check 7: Does every grade match its score range? 
+SELECT grade, MIN(score::int) AS min_score, MAX(score::int) AS max_score
+FROM raw_inspections
+GROUP BY grade
+ORDER BY grade;
