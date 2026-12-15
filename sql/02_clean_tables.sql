@@ -51,7 +51,11 @@ ALTER TABLE violations ADD FOREIGN KEY (serial_number)
 
 
 ---CHECK if points are fractional
-SELECT points, COUNT(*)
-FROM raw_violations
-GROUP BY points
-ORDER BY points;
+--SELECT points, COUNT(*)
+--FROM raw_violations
+--GROUP BY points
+--ORDER BY points;
+
+SELECT 'facilities' AS table_name, COUNT(*) FROM facilities
+UNION ALL SELECT 'inspections', COUNT(*) FROM inspections
+UNION ALL SELECT 'violations', COUNT(*) FROM violations; 
